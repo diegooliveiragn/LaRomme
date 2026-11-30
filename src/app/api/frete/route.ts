@@ -1,6 +1,8 @@
-﻿import { NextResponse } from 'next/server';
+﻿import { checkRateLimit } from '@/lib/rate-limit';
+import { NextResponse } from 'next/server';
 
 export async function POST(req: Request) {
+  if (!checkRateLimit(req, 'frete', 25, 60000)) return NextResponse.json({ success: false, error: 'Muitas cotações de frete seguidas. Aguarde um instante.' }, { status: 429 });
   try {
     const { destinationCep, items } = await req.json();
 

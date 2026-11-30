@@ -1,4 +1,5 @@
-﻿function toTitleCasePt(name: string): string {
+﻿import { checkRateLimit } from '@/lib/rate-limit';
+function toTitleCasePt(name: string): string {
   if (!name) return 'Patrono';
   const particles = new Set(['de', 'da', 'do', 'das', 'dos', 'e']);
   return name
@@ -20,6 +21,7 @@ const supabase = createClient(supabaseUrl, serviceRoleKey, {
 });
 
 export async function POST(req: Request) {
+  if (!checkRateLimit(req, 'checkout', 10, 60000)) return NextResponse.json({ success: false, error: 'Muitas tentativas seguidas. Aguarde um minuto.' }, { status: 429 });
   try {
     const body = await req.json();
     const { items, payer, shippingCost, paymentMethod = 'pix', walletToken, walletPaymentMethodId, installments = 1 } = body;

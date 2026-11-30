@@ -1,10 +1,12 @@
-﻿import { NextResponse } from 'next/server';
+﻿import { checkRateLimit } from '@/lib/rate-limit';
+import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
 const resendApiKey = process.env.RESEND_API_KEY;
 const resend = resendApiKey ? new Resend(resendApiKey) : null;
 
 export async function POST(request: Request) {
+  if (!checkRateLimit(request, 'senado-vip', 5, 60000)) return NextResponse.json({ success: false, error: 'Limite de solicitações atingido. Tente novamente em instantes.' }, { status: 429 });
   try {
     const body = await request.json();
     const { nome, email, tamanho, esporte, estado, patronoId } = body;
