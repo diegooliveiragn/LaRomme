@@ -1,10 +1,12 @@
-﻿import { NextResponse } from 'next/server';
+﻿import { verifyAdminRequest } from '@/lib/verify-admin';
+import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { Resend } from 'resend';
 
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+export async function GET(req: Request) {
+  if (!(await verifyAdminRequest(req))) return NextResponse.json({ success: false, error: 'Não autorizado.' }, { status: 401 });
   try {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
     const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
@@ -33,6 +35,7 @@ export async function GET() {
 }
 
 export async function PATCH(req: Request) {
+  if (!(await verifyAdminRequest(req))) return NextResponse.json({ success: false, error: 'Não autorizado.' }, { status: 401 });
   try {
     const { orderId, status, trackingCode } = await req.json();
 

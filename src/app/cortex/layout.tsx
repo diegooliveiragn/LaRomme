@@ -78,6 +78,26 @@ export default function CortexLayout({ children }: { children: React.ReactNode }
   const [pendingOrdersCount, setPendingOrdersCount] = useState(0);
 
   useEffect(() => {
+    const originalFetch = window.fetch.bind(window);
+    window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
+      const urlStr = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+      if (urlStr.startsWith('/api/admin') || urlStr.startsWith('/api/cortex')) {
+        const { data: { session } } = await supabase.auth.getSession();
+        const headers = new Headers(init?.headers || {});
+        if (session?.access_token && !headers.has('Authorization')) {
+          headers.set('Authorization', `Bearer ${session.access_token}`);
+        }
+        return originalFetch(input, { ...init, headers });
+      }
+      return originalFetch(input, init);
+    };
+
+    return () => {
+      window.fetch = originalFetch;
+    };
+  }, []);
+
+  useEffect(() => {
     if (pathname === '/cortex/login') {
       setAuthorized(true);
       setLoading(false);

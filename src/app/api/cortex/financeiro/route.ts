@@ -1,10 +1,12 @@
-﻿export const dynamic = 'force-dynamic';
+﻿import { verifyAdminRequest } from '@/lib/verify-admin';
+export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 
-export async function GET() {
+export async function GET(req: Request) {
+  if (!(await verifyAdminRequest(req))) return NextResponse.json({ success: false, error: 'Não autorizado.' }, { status: 401 });
   try {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
     const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';

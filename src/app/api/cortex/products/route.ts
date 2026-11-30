@@ -1,4 +1,5 @@
-﻿import { NextResponse } from 'next/server';
+﻿import { verifyAdminRequest } from '@/lib/verify-admin';
+import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
@@ -6,6 +7,7 @@ const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PU
 const supabase = createClient(supabaseUrl, supabaseKey);
 
 export async function DELETE(request: Request) {
+  if (!(await verifyAdminRequest(request))) return NextResponse.json({ error: 'Não autorizado.' }, { status: 401 });
   try {
     const { searchParams } = new URL(request.url);
     const id = searchParams.get('id');
@@ -28,6 +30,7 @@ export async function DELETE(request: Request) {
 }
 
 export async function POST(request: Request) {
+  if (!(await verifyAdminRequest(request))) return NextResponse.json({ error: 'Não autorizado.' }, { status: 401 });
   try {
     const body = await request.json();
     const { error, data } = await supabase.from('products').insert([body]).select();
@@ -43,6 +46,7 @@ export async function POST(request: Request) {
 }
 
 export async function PUT(request: Request) {
+  if (!(await verifyAdminRequest(request))) return NextResponse.json({ error: 'Não autorizado.' }, { status: 401 });
   try {
     const body = await request.json();
     const { id, ...updates } = body;
