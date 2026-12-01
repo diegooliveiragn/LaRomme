@@ -168,7 +168,7 @@ export async function POST(req: Request) {
       .single();
 
     if (orderError) {
-      return NextResponse.json({ success: false, error: `Supabase: ${orderError.message}` }, { status: 500 });
+      return NextResponse.json({ success: false, error: 'Não foi possível registrar o pedido no momento. Tente novamente.' }, { status: 500 });
     }
 
     // 5. SALVA OS ITENS E ATUALIZA RESERVA DE ESTOQUE
@@ -218,7 +218,7 @@ export async function POST(req: Request) {
       totalAmount: totalAmount,
     });
   } catch (err: any) {
-    console.error('Erro na rota de checkout:', err);
-    return NextResponse.json({ success: false, error: err.message || 'Erro interno no servidor.' }, { status: 500 });
+    console.error('[CHECKOUT_INTERNAL_ERROR] Falha no processamento do pedido.');
+    return NextResponse.json({ success: false, error: 'Erro interno ao processar pagamento. Tente novamente.' }, { status: 500 });
   }
 }

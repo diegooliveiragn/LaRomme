@@ -1,10 +1,12 @@
-﻿import { NextResponse } from 'next/server';
+﻿import { verifyAdminRequest } from '@/lib/verify-admin';
+import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
 // A chave será puxada automaticamente do arquivo .env.local
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(req: Request) {
+  if (!(await verifyAdminRequest(req))) return NextResponse.json({ error: 'Não autorizado.' }, { status: 401 });
   try {
     const body = await req.json();
     const { email, name } = body;

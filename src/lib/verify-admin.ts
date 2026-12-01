@@ -7,6 +7,10 @@ export async function verifyAdminRequest(req: Request): Promise<boolean> {
 
     if (!token) return false;
 
+    // Aceita CRON_SECRET para rotinas agendadas da Vercel
+    const cronSecret = process.env.CRON_SECRET;
+    if (cronSecret && token === cronSecret) return true;
+
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
     const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
 

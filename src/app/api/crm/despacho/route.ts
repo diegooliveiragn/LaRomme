@@ -1,4 +1,5 @@
-﻿import { NextResponse } from 'next/server';
+﻿import { verifyAdminRequest } from '@/lib/verify-admin';
+import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { getOrderShippedEmail } from '@/lib/email-templates';
 
@@ -7,6 +8,7 @@ const resend = resendApiKey ? new Resend(resendApiKey) : null;
 const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'LaRomme <pedidos@laromme.com.br>';
 
 export async function POST(request: Request) {
+  if (!(await verifyAdminRequest(request))) return NextResponse.json({ success: false, error: 'Não autorizado.' }, { status: 401 });
   try {
     const body = await request.json();
     const { email, customerName, orderNumber, trackingCode, carrierName } = body;

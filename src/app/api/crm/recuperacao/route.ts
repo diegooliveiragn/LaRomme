@@ -1,4 +1,5 @@
-﻿import { NextResponse } from 'next/server';
+﻿import { verifyAdminRequest } from '@/lib/verify-admin';
+import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { Resend } from 'resend';
 
@@ -11,6 +12,7 @@ const supabase = createClient(supabaseUrl, serviceRoleKey, {
 });
 
 export async function POST(req: Request) {
+  if (!(await verifyAdminRequest(req))) return NextResponse.json({ success: false, error: 'Não autorizado.' }, { status: 401 });
   try {
     const body = await req.json().catch(() => ({}));
     const { orderId } = body;

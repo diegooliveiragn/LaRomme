@@ -1,10 +1,12 @@
-﻿import { NextResponse } from 'next/server';
+﻿import { checkRateLimit } from '@/lib/rate-limit';
+import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { Resend } from 'resend';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(request: Request) {
+  if (!checkRateLimit(request, 'acesso-vip', 5, 60000)) return NextResponse.json({ error: 'Muitas tentativas. Aguarde um instante.' }, { status: 429 });
   try {
     const body = await request.json();
     const { name, email, phone, instagram } = body;
@@ -30,7 +32,7 @@ export async function POST(request: Request) {
 
     const { data, error } = await supabase
       .from('lote_zero_leads')
-      .insert([{ name, email, phone, instagram }]);
+      .insert([{ name: String(name || '').trim().slice(0, 100), email: String(email || '').trim().toLowerCase().slice(0, 120), phone: String(phone || '').replace(/\D/g, '').slice(0, 15), instagram: String(instagram || '').trim().slice(0, 60) }]);
 
     if (error) {
       if (error.code === '23505') {

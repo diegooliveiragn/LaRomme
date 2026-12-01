@@ -1,7 +1,9 @@
-﻿import { NextRequest, NextResponse } from 'next/server';
+﻿import { verifyAdminRequest } from '@/lib/verify-admin';
+import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 
 export async function POST(request: NextRequest) {
+  if (!(await verifyAdminRequest(request))) return NextResponse.json({ revalidated: false, error: 'Não autorizado.' }, { status: 401 });
   try {
     const body = await request.json().catch(() => ({}));
     const { slug, path } = body;
