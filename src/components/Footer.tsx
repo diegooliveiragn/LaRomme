@@ -18,7 +18,7 @@ export default function Footer() {
               <p>FORTALEZA - CE • BRASIL</p>
               <p className="font-mono text-zinc-500">03°43&apos;16&quot;S 38°32&apos;41&quot;W</p>
               <p className="font-mono text-[11px] text-zinc-500 pt-1">
-                LAROMME • CNPJ: 00.000.000/0001-00
+                LAROMME • OPERAÇÃO DIRETA D2C
               </p>
             </div>
           </div>
@@ -73,10 +73,10 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Linha Inferior: Copyright & Conformidade E-commerce */}
+        {/* Linha Inferior: Copyright & Atendimento */}
         <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-zinc-900/50 text-[10px] tracking-widest text-zinc-600 uppercase gap-3">
           <p>© 2020–2026 LaRomme. Todos os direitos reservados.</p>
-          <p className="font-mono text-zinc-600">Atendimento SAC: suporte@laromme.com.br • Fortaleza, CE</p>
+          <p className="font-mono text-zinc-600">SAC Oficial: suporte@laromme.com.br • Ceará, Brasil</p>
           <p className="font-bold text-zinc-500">Força em Movimento.</p>
         </div>
       </div>

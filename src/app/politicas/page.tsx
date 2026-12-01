@@ -23,9 +23,9 @@ export default function PoliticasPage() {
           <section className="space-y-4">
             <h2 className="font-serif text-lg tracking-widest uppercase border-b border-zinc-900 pb-2">2. PRIVACIDADE E PROTEÇÃO DE DADOS (LGPD)</h2>
             <div className="font-mono text-xs text-zinc-400 space-y-4 leading-relaxed">
-              <p>Em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), coletamos apenas os dados estritamente necessários para processar sua compra, emitir documento fiscal e realizar a entrega: <strong>nome completo, CPF, e-mail, telefone/WhatsApp e endereço de destino</strong>.</p>
+              <p>Em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018), coletamos apenas os dados estritamente necessários para processar sua compra, emitir comprovante e realizar a entrega: <strong>nome completo, CPF, e-mail, telefone/WhatsApp e endereço de destino</strong>.</p>
               <p><strong>OPERADORES E INFRAESTRUTURA:</strong> Para executar a operação com segurança técnica, compartilhamos apenas os dados indispensáveis com operadores especializados: <strong>Mercado Pago</strong> (processamento criptografado de Pix e Cartão sob certificação PCI-DSS — não armazenamos números de cartão em nossos servidores), <strong>Supabase & Vercel</strong> (infraestrutura em nuvem), <strong>Resend</strong> (envio de comprovantes e códigos de rastreio) e <strong>Melhor Envio / Transportadoras</strong> (etiquetagem e entrega).</p>
-              <p><strong>RETENÇÃO E DIREITOS DO TITULAR:</strong> Registros fiscais e de pedidos são mantidos pelo prazo legal exigido pela legislação tributária (5 anos). Você pode solicitar a confirmação de tratamento, correção ou anonimização de seus dados pessoais a qualquer momento pelo canal <strong>suporte@laromme.com.br</strong>.</p>
+              <p><strong>RETENÇÃO E DIREITOS DO TITULAR:</strong> Registros de pedidos são mantidos pelo prazo legal exigido pela legislação aplicável (5 anos). Você pode solicitar a confirmação de tratamento, correção ou anonimização de seus dados pessoais a qualquer momento pelo canal <strong>suporte@laromme.com.br</strong>.</p>
             </div>
           </section>
 
