@@ -1,7 +1,6 @@
 ﻿'use client';
 
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 
 export default function Footer() {
@@ -11,13 +10,16 @@ export default function Footer() {
     <footer className="bg-zinc-950 pt-24 pb-12 border-t border-zinc-900 font-sans text-zinc-400">
       <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-24 mb-24">
-          
+
           {/* Coluna 1: Origem */}
           <div className="space-y-6">
             <h4 className="text-xs font-bold font-serif uppercase tracking-[0.2em] text-white">Origem & Território</h4>
             <div className="space-y-3 text-xs tracking-wider leading-relaxed">
               <p>FORTALEZA - CE • BRASIL</p>
-              <p className="font-mono text-zinc-500">03°43'16"S 38°32'41"W</p>
+              <p className="font-mono text-zinc-500">03°43&apos;16&quot;S 38°32&apos;41&quot;W</p>
+              <p className="font-mono text-[11px] text-zinc-500 pt-1">
+                LAROMME • CNPJ: 00.000.000/0001-00
+              </p>
             </div>
           </div>
 
@@ -58,8 +60,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/termos" className="hover:text-white transition-colors duration-300">
-                  TROCAS & PRIVACIDADE.
+                <Link href="/politicas" className="hover:text-white transition-colors duration-300">
+                  TROCAS & PRIVACIDADE (LGPD).
                 </Link>
               </li>
               <li>
@@ -71,10 +73,11 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Linha Inferior: Copyright */}
-        <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-zinc-900/50 text-[10px] tracking-widest text-zinc-600 uppercase">
+        {/* Linha Inferior: Copyright & Conformidade E-commerce */}
+        <div className="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-zinc-900/50 text-[10px] tracking-widest text-zinc-600 uppercase gap-3">
           <p>© 2020–2026 LaRomme. Todos os direitos reservados.</p>
-          <p className="mt-4 md:mt-0 font-bold">Força em Movimento.</p>
+          <p className="font-mono text-zinc-600">Atendimento SAC: suporte@laromme.com.br • Fortaleza, CE</p>
+          <p className="font-bold text-zinc-500">Força em Movimento.</p>
         </div>
       </div>
     </footer>

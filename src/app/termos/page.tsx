@@ -18,7 +18,7 @@ export default function TermosPage() {
           <section className="space-y-2">
             <h3 className="text-white font-bold uppercase text-sm font-serif">1. Disponibilidade de Lotes & Reservas</h3>
             <p>
-              Nossas produções seguem tiragens técnicas limitadas. A inclusão de um artefato na sacola assegura reserva temporária durante o fluxo de checkout. A conclusão formal da compra ocorre mediante a confirmação da liquidação do PIX.
+              Nossas produções seguem tiragens técnicas limitadas. A inclusão de um artefato na sacola assegura reserva temporária durante o fluxo de checkout. A conclusão formal da compra ocorre mediante a confirmação da liquidação via PIX ou Cartão de Crédito.
             </p>
           </section>
 
@@ -39,7 +39,7 @@ export default function TermosPage() {
           <section className="space-y-2">
             <h3 className="text-white font-bold uppercase text-sm font-serif">4. Atendimento & Contato Oficial</h3>
             <p>
-              Quaisquer solicitações sobre pedidos, trocas ou termos devem ser encaminhadas ao canal oficial: <strong className="text-white">suporte@laromme.com.br</strong>.
+              Quaisquer solicitações sobre pedidos, trocas, privacidade (LGPD) ou termos devem ser encaminhadas ao canal oficial: <strong className="text-white">suporte@laromme.com.br</strong>.
             </p>
           </section>
         </div>

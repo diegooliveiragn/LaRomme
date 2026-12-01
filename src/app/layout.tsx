@@ -2,6 +2,7 @@
 import SmoothScroll from '@/components/SmoothScroll';
 import { CartProvider } from '@/context/CartContext';
 import AppLayoutWrapper from '@/components/AppLayoutWrapper';
+import CookieBanner from '@/components/CookieBanner';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -20,6 +21,7 @@ export default function RootLayout({
         <SmoothScroll>
           <CartProvider>
             <AppLayoutWrapper>{children}</AppLayoutWrapper>
+            <CookieBanner />
           </CartProvider>
         </SmoothScroll>
       </body>
