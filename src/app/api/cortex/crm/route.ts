@@ -5,15 +5,20 @@ export const revalidate = 0;
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 
-export async function GET(req: Request) {
-  if (!(await verifyAdminRequest(req))) return NextResponse.json({ success: false, error: 'Não autorizado.' }, { status: 401 });
-  try {
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
-    const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
+function getServiceSupabase() {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
+  return createClient(supabaseUrl, serviceRoleKey, {
+    auth: { autoRefreshToken: false, persistSession: false },
+  });
+}
 
-    const supabase = createClient(supabaseUrl, serviceRoleKey, {
-      auth: { autoRefreshToken: false, persistSession: false },
-    });
+export async function GET(req: Request) {
+  if (!(await verifyAdminRequest(req))) {
+    return NextResponse.json({ success: false, error: 'Não autorizado.' }, { status: 401 });
+  }
+  try {
+    const supabase = getServiceSupabase();
 
     const { data: orders, error } = await supabase
       .from('orders')
@@ -23,7 +28,6 @@ export async function GET(req: Request) {
 
     if (error) throw error;
 
-    // Consolidação de Patronos por E-mail
     const patronosMap: Record<string, any> = {};
 
     (orders || []).forEach((ord: any) => {
@@ -57,8 +61,56 @@ export async function GET(req: Request) {
       totalCount: patronos.length,
       orders: orders || [],
     });
-  } catch (err: any) {
-    console.error('Erro na API CRM:', err);
-    return NextResponse.json({ success: false, error: err.message }, { status: 500 });
+  } catch {
+    console.error('[CRM_GET_ERROR] Falha ao consolidar CRM.');
+    return NextResponse.json({ success: false, error: 'Erro interno.' }, { status: 500 });
+  }
+}
+
+export async function PATCH(req: Request) {
+  if (!(await verifyAdminRequest(req))) {
+    return NextResponse.json({ success: false, error: 'Não autorizado.' }, { status: 401 });
+  }
+  try {
+    const { orderId, email } = await req.json();
+    if (!orderId && !email) {
+      return NextResponse.json({ success: false, error: 'Identificador obrigatório.' }, { status: 400 });
+    }
+
+    const supabase = getServiceSupabase();
+    const anonTag = `lgpd-anon-${Date.now().toString(36)}@anonimizado.laromme.com.br`;
+
+    let query = supabase.from('orders').update({
+      customer_name: 'TITULAR ANONIMIZADO (LGPD)',
+      customer_email: anonTag,
+      customer_cpf: '000.000.000-00',
+      customer_phone: '',
+      shipping_address: 'ANONIMIZADO (LGPD)',
+      shipping_number: 'S/N',
+      shipping_complement: '',
+      shipping_neighborhood: 'ANONIMIZADO',
+      updated_at: new Date().toISOString(),
+    });
+
+    if (orderId) {
+      query = query.eq('id', orderId);
+    } else {
+      query = query.eq('customer_email', String(email).toLowerCase().trim());
+    }
+
+    const { error } = await query;
+    if (error) throw error;
+
+    if (email) {
+      await supabase
+        .from('senado_vip')
+        .delete()
+        .eq('email', String(email).toLowerCase().trim());
+    }
+
+    return NextResponse.json({ success: true, message: 'Dados pessoais anonimizados conforme Art. 18 da LGPD.' });
+  } catch {
+    console.error('[CRM_LGPD_ANON_ERROR] Falha na anonimização.');
+    return NextResponse.json({ success: false, error: 'Erro ao anonimizar registro.' }, { status: 500 });
   }
 }

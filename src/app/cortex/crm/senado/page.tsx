@@ -65,7 +65,7 @@ export default function SenadoVipPage() {
           id: 'founder-001',
           nome: 'Diego Oliveira Gomes do Nascimento',
           email: founderEmail,
-          telefone: '(85) 99124-0000',
+          telefone: '',
           esporte: 'Vôlei de Praia',
           tamanho: 'M',
           estado: 'CE',
@@ -323,7 +323,7 @@ export default function SenadoVipPage() {
                     <td className="py-3 px-4">
                       {isFounder ? (
                         <span className="px-2 py-0.5 rounded bg-amber-200/80 border border-amber-400 text-amber-950 text-[10px] font-black uppercase tracking-widest inline-flex items-center gap-1">
-                          🌿 FOUNDER 🌿
+                          CÔNSUL FUNDADOR
                         </span>
                       ) : (
                         <span className="px-2 py-0.5 rounded bg-zinc-100 text-zinc-600 text-[10px] uppercase">

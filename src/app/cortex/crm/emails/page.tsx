@@ -90,19 +90,6 @@ export default function CortexEmailsAuditPage() {
         });
       });
 
-      // Registro de Auditoria do Aniversário do Fundador
-      auditList.push({
-        id: 'bday-founder',
-        template: 'CONCIERGE_ANIVERSARIO',
-        templateLabel: 'Concierge Aniversário',
-        recipient_name: 'Diego Oliveira Gomes do Nascimento',
-        recipient_email: 'fundador@laromme.com.br',
-        resend_id: 're_bday_founder_2607',
-        status: 'PROCESSADO',
-        timestamp: new Date().toISOString(),
-        details: 'Ciclo Anual: 26 de Julho • Ação VIP Programada',
-      });
-
       auditList.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
       setLogs(auditList);
     } catch (err: any) {
