@@ -4,6 +4,7 @@ export const revalidate = 0;
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { Resend } from 'resend';
+import { sanitizeOrderForPublic } from '@/lib/sanitize';
 
 export async function GET(req: Request, { params }: { params: { id: string } }) {
   try {
@@ -106,7 +107,7 @@ export async function GET(req: Request, { params }: { params: { id: string } }) 
       }
     }
 
-    return NextResponse.json({ success: true, order });
+    return NextResponse.json({ success: true, order: sanitizeOrderForPublic(order) });
   } catch (error: any) {
     console.error('Erro na rota /api/pedido:', error);
     return NextResponse.json({ success: false, error: 'Erro interno.' }, { status: 500 });

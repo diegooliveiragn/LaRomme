@@ -1,11 +1,17 @@
 ﻿import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { checkRateLimit } from '@/lib/rate-limit';
 
 export async function POST(req: Request) {
+  if (!checkRateLimit(req, 'abandoned-cart', 8, 60_000)) {
+    return NextResponse.json({ success: false }, { status: 429 });
+  }
+
   try {
     const { email, fullName, phone, items } = await req.json();
 
-    if (!email || !items || items.length === 0) {
+    const cleanEmail = String(email || '').trim().toLowerCase().slice(0, 120);
+    if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail) || !Array.isArray(items) || items.length === 0) {
       return NextResponse.json({ success: false }, { status: 400 });
     }
 
@@ -15,24 +21,23 @@ export async function POST(req: Request) {
 
     const supabase = createClient(supabaseUrl, supabaseKey, { auth: { persistSession: false } });
 
-    // Insere ou atualiza o carrinho abandonado pelo e-mail
     const { error } = await supabase
       .from('abandoned_carts')
       .upsert({
-        customer_email: email,
-        customer_name: fullName || null,
-        customer_phone: phone || null,
-        items: items,
+        customer_email: cleanEmail,
+        customer_name: fullName ? String(fullName).trim().slice(0, 100) : null,
+        customer_phone: phone ? String(phone).replace(/\D/g, '').slice(0, 15) : null,
+        items: items.slice(0, 20),
         updated_at: new Date().toISOString(),
       }, { onConflict: 'customer_email' });
 
     if (error) {
-      console.error('Erro ao registrar carrinho abandonado:', error);
+      console.error('[ABANDONED_CART_ERROR] Falha ao persistir registro.');
       return NextResponse.json({ success: false }, { status: 500 });
     }
 
     return NextResponse.json({ success: true });
-  } catch (error) {
+  } catch {
     return NextResponse.json({ success: false }, { status: 500 });
   }
 }
