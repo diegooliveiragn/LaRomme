@@ -10,8 +10,10 @@ const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 export default function SenadoVipPage() {
   const [email, setEmail] = useState('');
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
+  const [nome, setNome] = useState('');
+  const [telefone, setTelefone] = useState('');
+  const [esporte, setEsporte] = useState('Beach Tennis');
+  const [tamanho, setTamanho] = useState('M');
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -19,17 +21,34 @@ export default function SenadoVipPage() {
     e.preventDefault();
     if (!email) return;
 
+    const cleanEmail = email.trim().toLowerCase();
+    const cleanName = nome.trim();
+
     setLoading(true);
     try {
       await supabase.from('senado_vip').insert([
         {
-          email: email.trim().toLowerCase(),
-          name: name.trim() || null,
-          phone: phone.trim() || null,
-          origin: 'portal_senado_vip',
-          status: 'active',
+          email: cleanEmail,
+          nome: cleanName || 'Membro Senado VIP',
+          telefone: telefone.trim() || null,
+          esporte,
+          tamanho,
+          estado: 'CE',
         },
       ]);
+
+      // Dispara e-mail transacional de confirmação com código de acesso antecipado
+      await fetch('/api/senado-vip', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nome: cleanName,
+          email: cleanEmail,
+          esporte,
+          tamanho,
+          estado: 'CE',
+        }),
+      });
     } catch (err) {
       console.error('Erro ao cadastrar no Senado VIP:', err);
     } finally {
@@ -66,8 +85,8 @@ export default function SenadoVipPage() {
                   type="text"
                   required
                   placeholder="SEU NOME"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  value={nome}
+                  onChange={(e) => setNome(e.target.value)}
                   className="w-full bg-zinc-950 border border-zinc-800 px-4 py-3.5 text-white focus:outline-none focus:border-white transition-all font-mono"
                 />
               </div>
@@ -89,10 +108,39 @@ export default function SenadoVipPage() {
                 <input
                   type="text"
                   placeholder="(85) 90000-0000"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
+                  value={telefone}
+                  onChange={(e) => setTelefone(e.target.value)}
                   className="w-full bg-zinc-950 border border-zinc-800 px-4 py-3.5 text-white focus:outline-none focus:border-white transition-all font-mono"
                 />
+              </div>
+
+              <div>
+                <label className="block text-zinc-400 mb-2 uppercase tracking-widest text-[10px]">MODALIDADE PRINCIPAL:</label>
+                <select
+                  value={esporte}
+                  onChange={(e) => setEsporte(e.target.value)}
+                  className="w-full bg-zinc-950 border border-zinc-800 px-4 py-3.5 text-white focus:outline-none focus:border-white transition-all font-mono"
+                >
+                  <option value="Beach Tennis">Beach Tennis</option>
+                  <option value="Vôlei de Praia">Vôlei de Praia</option>
+                  <option value="Futevôlei">Futevôlei</option>
+                  <option value="Corrida na Orla">Corrida na Orla</option>
+                  <option value="Lifestyle / Cotidiano">Lifestyle / Cotidiano</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-zinc-400 mb-2 uppercase tracking-widest text-[10px]">GRADE PREFERENCIAL:</label>
+                <select
+                  value={tamanho}
+                  onChange={(e) => setTamanho(e.target.value)}
+                  className="w-full bg-zinc-950 border border-zinc-800 px-4 py-3.5 text-white focus:outline-none focus:border-white transition-all font-mono"
+                >
+                  <option value="P">P</option>
+                  <option value="M">M</option>
+                  <option value="G">G</option>
+                  <option value="GG">GG</option>
+                </select>
               </div>
             </div>
 

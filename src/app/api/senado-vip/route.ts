@@ -160,7 +160,7 @@ Fortaleza, Ceará.
 
     const { data, error } = await resend.emails.send({
       from: fromEmail,
-      replyTo: 'romannuscompany@gmail.com',
+      replyTo: 'suporte@laromme.com.br',
       to: [email],
       subject: 'LaRomme — Acesso antecipado confirmado',
       text: textPlain,
