@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { createClient } from '@supabase/supabase-js';
+import { trackAddToCart } from '@/lib/analytics';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
@@ -213,6 +214,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       }
       return [...prev, newItem];
     });
+    trackAddToCart({ id: newItem.productId, name: newItem.name, price: newItem.priceNumeric, quantity: newItem.quantity, size: newItem.size, category: newItem.category });
     setIsOpen(true);
   };
 

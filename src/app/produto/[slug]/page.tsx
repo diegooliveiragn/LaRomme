@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { createClient } from '@supabase/supabase-js';
 import { PRODUCTS, Product } from '@/data/products';
 import { useCart } from '@/context/CartContext';
+import { trackViewItem } from '@/lib/analytics';
 import FadeIn from '@/components/FadeIn';
 import { ChevronDown, ShieldCheck, Truck, RefreshCw, Check, ArrowRight, Ruler, X } from 'lucide-react';
 
@@ -30,6 +31,11 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
 
   // Saldos reais sincronizados do Supabase (null = carregando ou sem registro na tabela ainda)
   const [stockBySize, setStockBySize] = useState<Record<string, number> | null>(null);
+
+  useEffect(() => {
+    const numericPrice = parseFloat(String(product!.price || '').replace(/[^\d,.]/g, '').replace(',', '.')) || 0;
+    trackViewItem({ id: product!.id, name: product!.name, price: numericPrice, category: product!.category });
+  }, [product]);
 
   useEffect(() => {
     let active = true;

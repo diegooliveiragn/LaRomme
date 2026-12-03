@@ -5,6 +5,7 @@ import { useCart } from '@/context/CartContext';
 import { useRouter } from 'next/navigation';
 import FadeIn from '@/components/FadeIn';
 import { ShieldCheck, CreditCard, QrCode, ArrowRight, Loader2 } from 'lucide-react';
+import { trackInitiateCheckout, trackPurchase } from '@/lib/analytics';
 import { initMercadoPago, Payment } from '@mercadopago/sdk-react';
 
 const MP_PUBLIC_KEY = process.env.NEXT_PUBLIC_MERCADOPAGO_PUBLIC_KEY || 'APP_USR-242a4078-dc31-4339-b6b9-abfa97bbcaa6';
@@ -74,6 +75,12 @@ export default function CheckoutPage() {
 
   const subtotal = items.reduce((acc, item) => acc + item.priceNumeric * item.quantity, 0);
 
+  useEffect(() => {
+    if (items.length > 0) {
+      trackInitiateCheckout(items.map((it) => ({ id: it.productId, name: it.name, price: it.priceNumeric, quantity: it.quantity, size: it.size })), subtotal);
+    }
+  }, []);
+
   // Submissão do fluxo Pix tradicional
   const handlePixSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -118,6 +125,7 @@ export default function CheckoutPage() {
           }));
         } catch (e) {}
 
+        trackPurchase(data.orderShortId || data.orderUuid, items.map((it) => ({ id: it.productId, name: it.name, price: it.priceNumeric, quantity: it.quantity, size: it.size })), data.totalAmount || subtotal);
         setActiveOrderData({ id: data.orderUuid, shortId: data.orderShortId });
         clearCart();
         router.push(`/pedido/${data.orderUuid}`);
@@ -159,6 +167,7 @@ export default function CheckoutPage() {
 
       const data = await res.json();
       if (data.success && data.orderUuid) {
+        trackPurchase(data.orderShortId || data.orderUuid, items.map((it) => ({ id: it.productId, name: it.name, price: it.priceNumeric, quantity: it.quantity, size: it.size })), data.totalAmount || subtotal);
         setActiveOrderData({ id: data.orderUuid, shortId: data.orderShortId });
         clearCart();
         router.push(`/pedido/${data.orderUuid}`);

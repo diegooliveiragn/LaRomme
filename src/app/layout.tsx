@@ -3,6 +3,7 @@ import SmoothScroll from '@/components/SmoothScroll';
 import { CartProvider } from '@/context/CartContext';
 import AppLayoutWrapper from '@/components/AppLayoutWrapper';
 import CookieBanner from '@/components/CookieBanner';
+import AnalyticsScripts from '@/components/AnalyticsScripts';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -66,6 +67,7 @@ export default function RootLayout({
           <CartProvider>
             <AppLayoutWrapper>{children}</AppLayoutWrapper>
             <CookieBanner />
+            <AnalyticsScripts />
           </CartProvider>
         </SmoothScroll>
       </body>
