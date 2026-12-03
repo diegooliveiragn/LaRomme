@@ -8,7 +8,7 @@ import { createClient } from '@supabase/supabase-js';
 import { PRODUCTS, Product } from '@/data/products';
 import { useCart } from '@/context/CartContext';
 import FadeIn from '@/components/FadeIn';
-import { ChevronDown, ShieldCheck, Truck, RefreshCw, Check, ArrowRight } from 'lucide-react';
+import { ChevronDown, ShieldCheck, Truck, RefreshCw, Check, ArrowRight, Ruler, X } from 'lucide-react';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
 const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
@@ -26,6 +26,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
   const [selectedSize, setSelectedSize] = useState<string>(product.isOneSize ? 'TU' : 'M');
   const [openSection, setOpenSection] = useState<'detalhes' | 'cuidados' | 'origem' | null>('detalhes');
   const [addedToast, setAddedToast] = useState(false);
+  const [isSizeGuideOpen, setIsSizeGuideOpen] = useState(false);
 
   // Saldos reais sincronizados do Supabase (null = carregando ou sem registro na tabela ainda)
   const [stockBySize, setStockBySize] = useState<Record<string, number> | null>(null);
@@ -178,8 +179,8 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
             {/* SELETOR DE TAMANHO / GRADE */}
             <div className="space-y-3 pt-2">
               <div className="flex justify-between items-center text-[10px] font-mono uppercase tracking-widest text-zinc-400">
-                <span>Dimensão / Tamanho:</span>
-                <span className="text-white font-bold">{activeSizeKey}</span>
+                <span>Dimensão / Tamanho: <strong className="text-white">{activeSizeKey}</strong></span>
+                <button type="button" onClick={() => setIsSizeGuideOpen(true)} className="inline-flex items-center gap-1 text-zinc-300 hover:text-white underline underline-offset-4 transition-colors"><Ruler className="w-3 h-3" /> Guia de Medidas</button>
               </div>
 
               {product.isOneSize ? (
@@ -336,6 +337,83 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
         </div>
 
       </FadeIn>
+
+      {/* MODAL GUIA DE MEDIDAS */}
+      {isSizeGuideOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setIsSizeGuideOpen(false)}
+        >
+          <div
+            className="bg-[#0A0A0A] border border-zinc-800 max-w-lg w-full p-6 md:p-8 shadow-2xl space-y-5 font-mono text-xs text-white"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex justify-between items-start border-b border-zinc-800 pb-4">
+              <div>
+                <span className="text-[10px] text-zinc-500 uppercase tracking-widest block">
+                  ESPECIFICAÇÃO DE MODELAGEM
+                </span>
+                <h3 className="font-serif text-lg font-bold uppercase tracking-wider text-white mt-1">
+                  Guia de Medidas — {product.name}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsSizeGuideOpen(false)}
+                className="text-zinc-400 hover:text-white p-1"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <p className="font-sans text-xs text-zinc-400 leading-relaxed">
+              {product.fit} Medidas aferidas com a peça estendida em superfície plana (tolerância industrial de ± 1,0 cm).
+            </p>
+
+            <div className="overflow-x-auto border border-zinc-800">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-zinc-950 border-b border-zinc-800 text-zinc-400 uppercase text-[10px]">
+                  <tr>
+                    <th className="px-4 py-3">Grade</th>
+                    <th className="px-4 py-3">Tórax / Largura</th>
+                    <th className="px-4 py-3">Comprimento</th>
+                    <th className="px-4 py-3">Manga</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-zinc-900">
+                  {product.id === 'vestigium' && (
+                    <>
+                      <tr><td className="px-4 py-2.5 font-bold">P</td><td className="px-4 py-2.5 text-zinc-300">56 cm</td><td className="px-4 py-2.5 text-zinc-300">70 cm</td><td className="px-4 py-2.5 text-zinc-300">22 cm</td></tr>
+                      <tr><td className="px-4 py-2.5 font-bold">M</td><td className="px-4 py-2.5 text-zinc-300">58 cm</td><td className="px-4 py-2.5 text-zinc-300">72 cm</td><td className="px-4 py-2.5 text-zinc-300">23 cm</td></tr>
+                      <tr><td className="px-4 py-2.5 font-bold">G</td><td className="px-4 py-2.5 text-zinc-300">61 cm</td><td className="px-4 py-2.5 text-zinc-300">74 cm</td><td className="px-4 py-2.5 text-zinc-300">24 cm</td></tr>
+                      <tr><td className="px-4 py-2.5 font-bold">GG</td><td className="px-4 py-2.5 text-zinc-300">64 cm</td><td className="px-4 py-2.5 text-zinc-300">76 cm</td><td className="px-4 py-2.5 text-zinc-300">25 cm</td></tr>
+                    </>
+                  )}
+                  {product.id === 'tenax' && (
+                    <>
+                      <tr><td className="px-4 py-2.5 font-bold">P</td><td className="px-4 py-2.5 text-zinc-300">50 cm</td><td className="px-4 py-2.5 text-zinc-300">69 cm</td><td className="px-4 py-2.5 text-zinc-300">20 cm</td></tr>
+                      <tr><td className="px-4 py-2.5 font-bold">M</td><td className="px-4 py-2.5 text-zinc-300">53 cm</td><td className="px-4 py-2.5 text-zinc-300">71 cm</td><td className="px-4 py-2.5 text-zinc-300">21 cm</td></tr>
+                      <tr><td className="px-4 py-2.5 font-bold">G</td><td className="px-4 py-2.5 text-zinc-300">56 cm</td><td className="px-4 py-2.5 text-zinc-300">73 cm</td><td className="px-4 py-2.5 text-zinc-300">22 cm</td></tr>
+                      <tr><td className="px-4 py-2.5 font-bold">GG</td><td className="px-4 py-2.5 text-zinc-300">59 cm</td><td className="px-4 py-2.5 text-zinc-300">75 cm</td><td className="px-4 py-2.5 text-zinc-300">23 cm</td></tr>
+                    </>
+                  )}
+                  {product.id === 'libertas' && (
+                    <>
+                      <tr><td className="px-4 py-2.5 font-bold">P</td><td className="px-4 py-2.5 text-zinc-300">48 cm</td><td className="px-4 py-2.5 text-zinc-300">68 cm</td><td className="px-4 py-2.5 text-zinc-500">—</td></tr>
+                      <tr><td className="px-4 py-2.5 font-bold">M</td><td className="px-4 py-2.5 text-zinc-300">51 cm</td><td className="px-4 py-2.5 text-zinc-300">70 cm</td><td className="px-4 py-2.5 text-zinc-500">—</td></tr>
+                      <tr><td className="px-4 py-2.5 font-bold">G</td><td className="px-4 py-2.5 text-zinc-300">54 cm</td><td className="px-4 py-2.5 text-zinc-300">72 cm</td><td className="px-4 py-2.5 text-zinc-500">—</td></tr>
+                      <tr><td className="px-4 py-2.5 font-bold">GG</td><td className="px-4 py-2.5 text-zinc-300">57 cm</td><td className="px-4 py-2.5 text-zinc-300">74 cm</td><td className="px-4 py-2.5 text-zinc-500">—</td></tr>
+                    </>
+                  )}
+                  {product.id === 'umbra' && (
+                    <tr><td className="px-4 py-2.5 font-bold">TU</td><td className="px-4 py-2.5 text-zinc-300">Circunferência 54–61 cm</td><td className="px-4 py-2.5 text-zinc-300">Profundidade 16 cm</td><td className="px-4 py-2.5 text-zinc-500">—</td></tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
