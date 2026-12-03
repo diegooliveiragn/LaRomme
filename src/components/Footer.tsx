@@ -16,7 +16,7 @@ export default function Footer() {
             <h4 className="text-xs font-bold font-serif uppercase tracking-[0.2em] text-white">Origem & Território</h4>
             <div className="space-y-3 text-xs tracking-wider leading-relaxed">
               <p>FORTALEZA - CE • BRASIL</p>
-              <p className="font-mono text-zinc-500">03°43&apos;16&quot;S 38°32&apos;41&quot;W</p>
+              <p className="font-mono text-zinc-500">03°43&apos;28&quot;S 38°30&apos;34&quot;W</p>
               <p className="font-mono text-[11px] text-zinc-500 pt-1">
                 LAROMME • OPERAÇÃO DIRETA D2C
               </p>

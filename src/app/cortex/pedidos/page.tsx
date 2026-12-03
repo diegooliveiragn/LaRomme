@@ -443,7 +443,7 @@ export default function CortexPedidosPage() {
               <div className="text-center pb-2 border-b-2 border-dashed border-black">
                 <h1 className="text-base font-black tracking-widest uppercase">LAROMME</h1>
                 <p className="text-[9px] uppercase tracking-wider">Arquitetura de Vestuário • Fortaleza</p>
-                <p className="text-[8px] text-zinc-700">03°43'16"S 38°32'41"W</p>
+                <p className="text-[8px] text-zinc-700">03°43'28"S 38°30'34"W</p>
               </div>
 
               <div className="py-2 border-b border-black flex justify-between items-center text-[10px]">
